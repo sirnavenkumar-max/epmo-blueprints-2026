@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise PMO Blueprint Wiki · 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#060810;--surface:#090c1a;--card:#0d1020;--card-2:#111424;
+  --border:#181d32;--border-2:#1e2440;
+  --ink:#f0f2fa;--mid:#7b82a0;--muted:#383d58;
+  --b1:#e11d48;--b2:#7c3aed;--b3:#0891b2;--b4:#059669;
+  --b5:#d97706;--b6:#9333ea;--b7:#0284c7;--b8:#16a34a;
+  --b1d:rgba(225,29,72,0.08);--b2d:rgba(124,58,237,0.08);
+  --b3d:rgba(8,145,178,0.08);--b4d:rgba(5,150,105,0.08);
+  --b5d:rgba(217,119,6,0.08);--b6d:rgba(147,51,234,0.08);
+  --b7d:rgba(2,132,199,0.08);--b8d:rgba(22,163,74,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--void);color:var(--ink);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.masthead{padding:64px 48px 48px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.masthead-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 15% 50%,rgba(225,29,72,0.06) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 85% 30%,rgba(124,58,237,0.05) 0%,transparent 70%);pointer-events:none}
+.masthead-content{position:relative;max-width:920px}
+.eyebrow{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--b1);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--b1)}
+.masthead h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;margin-bottom:20px}
+.masthead h1 em{font-style:normal;color:var(--b1)}
+.masthead-sub{font-size:16px;font-weight:300;color:var(--mid);max-width:640px;line-height:1.75;margin-bottom:28px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px;border-radius:20px;border:1px solid var(--border-2);color:var(--mid);background:var(--surface)}
+.pill.live{border-color:var(--b1);color:var(--b1);background:var(--b1d)}
+.nav-strip{display:flex;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto}
+.nav-btn{flex:1;min-width:130px;padding:13px 14px;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;text-align:center;transition:color .15s,border-color .15s}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn[data-p="sp"].active{color:var(--b1);border-bottom-color:var(--b1)}
+.nav-btn[data-p="ig"].active{color:var(--b2);border-bottom-color:var(--b2)}
+.nav-btn[data-p="dp"].active{color:var(--b3);border-bottom-color:var(--b3)}
+.nav-btn[data-p="fi"].active{color:var(--b4);border-bottom-color:var(--b4)}
+.nav-btn[data-p="br"].active{color:var(--b5);border-bottom-color:var(--b5)}
+.nav-btn[data-p="ch"].active{color:var(--b6);border-bottom-color:var(--b6)}
+.nav-btn[data-p="ai"].active{color:var(--b7);border-bottom-color:var(--b7)}
+.nav-btn[data-p="mt"].active{color:var(--b8);border-bottom-color:var(--b8)}
+.nav-btn[data-p="om"].active{color:#22d3ee;border-bottom-color:#22d3ee}
+.panel{display:none}.panel.active{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 32px}
+.section{padding:48px 0 0}.section:last-child{padding-bottom:64px}
+.s-label{font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:6px}
+.s-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:20px;line-height:1.2}
+.s-intro{font-size:14px;color:var(--mid);max-width:700px;line-height:1.8;margin-bottom:32px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:32px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:32px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;transition:background .15s,border-color .15s}
+.card:hover{background:var(--card-2);border-color:var(--border-2)}
+.card-icon{font-size:22px;margin-bottom:12px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px}
+.card p{font-size:12px;color:var(--mid);line-height:1.7}
+.card ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.card li{font-size:12px;color:var(--mid);padding-left:14px;position:relative;line-height:1.55}
+.card li::before{content:'›';position:absolute;left:0}
+.card li strong{color:var(--ink);font-weight:600}
+.stats{display:flex;gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px;flex-wrap:wrap}
+.stat{flex:1;background:var(--card);padding:18px 16px;text-align:center;min-width:120px}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:800;line-height:1;margin-bottom:5px}
+.stat-lbl{font-size:11px;color:var(--mid);line-height:1.4}
+.bp-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.bp-table th{background:var(--surface);color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:11px 16px;text-align:left}
+.bp-table td{padding:12px 16px;font-size:12px;color:var(--mid);border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+.bp-table tr:last-child td{border-bottom:none}
+.bp-table tr:hover td{background:var(--card-2)}
+.td-h{font-weight:600;color:var(--ink);display:block;margin-bottom:2px}
+.callout{border-radius:10px;padding:20px 24px;margin-bottom:32px}
+.callout-head{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.callout p{font-size:13px;line-height:1.75;margin-bottom:8px}
+.callout p:last-child{margin-bottom:0}
+.callout strong{font-weight:600}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:32px}
+.mx-cell{background:var(--card);padding:20px 22px}
+.mx-cell h4{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;margin-bottom:10px}
+.mx-cell ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.mx-cell li{font-size:12px;color:var(--mid);padding-left:14px;position:relative;line-height:1.5}
+.mx-cell li::before{content:'›';position:absolute;left:0}
+.checklist{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+.cl-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px}
+.cl-item input[type=checkbox]{margin-top:2px;flex-shrink:0;width:15px;height:15px}
+.cl-item label{font-size:12px;color:var(--mid);line-height:1.6;cursor:pointer}
+.cl-item label strong{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+.flow{display:flex;align-items:center;overflow-x:auto;margin-bottom:32px;padding-bottom:8px}
+.fn{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;text-align:center;min-width:110px}
+.fn-icon{font-size:16px;margin-bottom:4px}
+.fn-label{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;color:var(--ink)}
+.fn-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.fa{color:var(--muted);font-size:16px;padding:0 8px;flex-shrink:0}
+hr.div{border:none;border-top:1px solid var(--border);margin:40px 0}
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:24px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted)}
+.footer strong{color:var(--mid)}
+@media(max-width:640px){.masthead{padding:48px 20px 36px}.wrap{padding:0 16px}.matrix{grid-template-columns:1fr}.footer{flex-direction:column;text-align:center;padding:20px}.nav-btn{min-width:110px;font-size:9px}}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-bg"></div>
+  <div class="masthead-content">
+    <div class="eyebrow">Enterprise PMO Blueprint Wiki · July 2026</div>
+    <h1>Eight Blueprints for the<br><em>Enterprise PMO</em></h1>
+    <p class="masthead-sub">The EPMO is not a larger ICT PMO. It governs strategic investment decisions across all business units — connecting Board strategy to funded, sequenced, and measurable enterprise change. Eight practitioner blueprints for building and running an enterprise-grade EPMO in 2026.</p>
+    <div class="pills">
+      <span class="pill live">Strategy-to-Execution Bridge</span>
+      <span class="pill live">Cross-BU Portfolio Governance</span>
+      <span class="pill">PMI Pulse 2025</span>
+      <span class="pill">Gartner SPM 2026</span>
+      <span class="pill">Tri-Modal Delivery</span>
+      <span class="pill">Investment Committee</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-strip">
+  <button class="nav-btn active" data-p="sp">01 · Strategic Portfolio</button>
+  <button class="nav-btn" data-p="ig">02 · Investment Governance</button>
+  <button class="nav-btn" data-p="dp">03 · Dependency & Sequencing</button>
+  <button class="nav-btn" data-p="fi">04 · Enterprise Funding</button>
+  <button class="nav-btn" data-p="br">05 · Benefits Realisation</button>
+  <button class="nav-btn" data-p="ch">06 · Change Portfolio</button>
+  <button class="nav-btn" data-p="ai">07 · AI-Augmented EPMO</button>
+  <button class="nav-btn" data-p="mt">08 · Maturity & Performance</button>
+  <button class="nav-btn" data-p="om">09 · Operating Model</button>
+</div>
+
+<!-- ═══ 01 · STRATEGIC PORTFOLIO ═══ -->
+<div class="panel active" id="p-sp"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Blueprint 01</div>
+    <div class="s-title">Strategic Portfolio Blueprint</div>
+    <p class="s-intro">The EPMO's first and defining responsibility is translating Board strategy into a coherent, funded, and sequenced enterprise portfolio. <strong>Strategy that does not cascade into funded initiatives is decoration.</strong> The EPMO is the mechanism that closes the gap between strategic intent and execution reality — across every business unit, not just ICT.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">The EPMO Distinction</div>
+    <div class="s-title">EPMO vs. ICT PMO vs. Domain PMO — what's different</div>
+    <table class="bp-table">
+      <thead><tr><th>Dimension</th><th>Domain PMO (e.g. ICT)</th><th>Enterprise PMO (EPMO)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Scope</span></td><td>Single function or department</td><td>All business units and functions — the full enterprise change agenda</td></tr>
+        <tr><td><span class="td-h">Authority</span></td><td>Project oversight and methodology</td><td>Strategic investment decisions — fund, defer, stop, or pivot at portfolio level</td></tr>
+        <tr><td><span class="td-h">Mandate</span></td><td>Delivery compliance and reporting</td><td>Benefits realisation and strategic outcome achievement</td></tr>
+        <tr><td><span class="td-h">Reports to</span></td><td>CIO or IT leadership</td><td>CEO, COO, or Board — direct executive reporting line</td></tr>
+        <tr><td><span class="td-h">Primary customer</span></td><td>IT leadership and project teams</td><td>Board, CEO, CFO, and all Business Unit leaders</td></tr>
+        <tr><td><span class="td-h">Success metric</span></td><td>On-time, on-budget delivery rate</td><td>Strategic alignment score, benefits realisation rate, portfolio ROI</td></tr>
+        <tr><td><span class="td-h">Governance forum</span></td><td>IT Steering Committee</td><td>Investment Committee / Portfolio Review Board — with C-suite authority</td></tr>
+        <tr><td><span class="td-h">Resource scope</span></td><td>IT headcount and budget</td><td>Enterprise capital allocation, cross-BU talent, and operating investment</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Strategy Cascade</div>
+    <div class="s-title">From Board strategy to funded initiative — the EPMO translation model</div>
+    <div class="flow">
+      <div class="fn"><div class="fn-icon">🏛️</div><div class="fn-label">Board Strategy</div><div class="fn-sub">3–5 year vision</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">🎯</div><div class="fn-label">Strategic Themes</div><div class="fn-sub">4–6 investment pillars</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">💼</div><div class="fn-label">Portfolio Envelopes</div><div class="fn-sub">Capital by theme</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">📋</div><div class="fn-label">Initiative Intake</div><div class="fn-sub">Scored & sequenced</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">✅</div><div class="fn-label">Investment Decision</div><div class="fn-sub">Fund / defer / stop</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">🏗️</div><div class="fn-label">Delivery</div><div class="fn-sub">Tri-modal execution</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-icon">📊</div><div class="fn-label">Outcomes</div><div class="fn-sub">Benefits measured</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Tri-Modal Reality</div>
+    <div class="s-title">The enterprise portfolio contains three delivery modes — govern all three</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">🏗️</div>
+        <h3>Predictive (Waterfall)</h3>
+        <p>Well-defined scope, fixed constraints, compliance-heavy. Infrastructure, regulatory programmes, capital projects, M&A integration.</p>
+        <ul>
+          <li>Governed by: stage gates, milestone reviews, change control</li>
+          <li>EPMO role: gate approval, benefit baseline, escalation path</li>
+          <li>Metrics: SPI, CPI, milestone adherence, risk register currency</li>
+          <li>Failure signal: scope creep with no corresponding budget adjustment</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">🔄</div>
+        <h3>Adaptive (Agile / Product)</h3>
+        <p>Evolving requirements, continuous delivery, customer-centric. Digital products, software, AI initiatives, innovation programmes.</p>
+        <ul>
+          <li>Governed by: OKRs, PI planning, PI predictability, flow metrics</li>
+          <li>EPMO role: outcome definition, investment guardrails, benefit tracking</li>
+          <li>Metrics: PI predictability, deployment frequency, benefit hypothesis progress</li>
+          <li>Failure signal: output velocity high, outcome delivery flat</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">🔀</div>
+        <h3>Hybrid</h3>
+        <p>Mixed scope — structured programme wrapper with agile delivery workstreams. Transformation programmes, platform replacements, operating model change.</p>
+        <ul>
+          <li>Governed by: programme-level milestones with agile sprint cadence</li>
+          <li>EPMO role: programme governance + agile outcome tracking simultaneously</li>
+          <li>Metrics: programme milestone + sprint velocity + change readiness</li>
+          <li>Failure signal: agile teams delivering fast into a programme that can't absorb change</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="background:var(--b1d);border:1px solid rgba(225,29,72,0.2)">
+      <div class="callout-head" style="color:var(--b1)">🏆 EPMO Authority Point</div>
+      <p style="color:rgba(255,170,190,0.85)">The EPMO that tries to govern all initiatives with the same methodology is creating friction, not governance. <strong>The strategic move is designing a fit-for-purpose governance taxonomy</strong> — agreed with the CEO and CFO — that applies the right oversight intensity to the right initiative type. Heavyweight governance on an agile product initiative kills speed. Lightweight governance on a $50M infrastructure programme is negligence. The EPMO earns its authority by knowing the difference.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b1)">Portfolio Cadence</div>
+    <div class="s-title">The EPMO operating rhythm — four time horizons</div>
+    <table class="bp-table">
+      <thead><tr><th>Cadence</th><th>Forum</th><th>Focus</th><th>EPMO output</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Annual</span>Strategy-to-budget translation</td><td>Board + Executive Leadership</td><td>Investment theme setting, portfolio envelopes, multi-year capacity view, strategic alignment</td><td>Annual portfolio plan, investment envelopes by theme, 3-year strategic roadmap</td></tr>
+        <tr><td><span class="td-h">Quarterly</span>Portfolio review and rebalancing</td><td>Portfolio Review Board (C-suite)</td><td>Reprioritise, rephase, or stop work. Adjust to new information. Scenario planning.</td><td>Rebalanced portfolio, updated investment decisions, stopped/deferred initiative list</td></tr>
+        <tr><td><span class="td-h">Monthly</span>Performance clinic</td><td>Investment Committee</td><td>Exception-based review — schedule, spend, risk, benefits. Decisions only, no status recitation.</td><td>Decision log, escalated risks actioned, benefits variance explained</td></tr>
+        <tr><td><span class="td-h">Weekly</span>EPMO operational</td><td>EPMO team + Domain PMO leads</td><td>Cross-portfolio dependency tracking, escalation triage, dashboard currency, data quality</td><td>Updated portfolio dashboard, escalation register, domain PMO alignment</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+
+<!-- ═══ 02 · INVESTMENT GOVERNANCE ═══ -->
+<div class="panel" id="p-ig"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Blueprint 02</div>
+    <div class="s-title">Investment Governance Blueprint</div>
+    <p class="s-intro">Investment governance is the EPMO's highest-stakes function. Every funding decision has an opportunity cost. The governance model must make that cost visible, enforce decision discipline, and prevent the most common enterprise pathology: continuing to fund initiatives that no longer deliver strategic value because stopping them is politically uncomfortable.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Investment Committee Design</div>
+    <div class="s-title">The Investment Committee — structure, mandate, and operating model</div>
+    <div class="g2">
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">🏛️</div>
+        <h3>Composition</h3>
+        <ul>
+          <li><strong>Chair:</strong> CEO or COO — the only person with cross-BU authority</li>
+          <li><strong>CFO:</strong> financial discipline and budget authority</li>
+          <li><strong>CIO:</strong> technology enablement and dependency visibility</li>
+          <li><strong>Business Unit Leaders:</strong> rotating representation by portfolio theme</li>
+          <li><strong>EPMO Director:</strong> portfolio intelligence, recommendations, secretariat</li>
+          <li><strong>Chief Risk Officer:</strong> for risk-significant decisions</li>
+          <li>Rule: no more than 8 members — large committees make no decisions</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">⚖️</div>
+        <h3>Operating Principles</h3>
+        <ul>
+          <li><strong>Decisions only:</strong> no status updates in Investment Committee — that is what the dashboard is for</li>
+          <li><strong>EPMO recommends, Committee decides:</strong> EPMO never has final investment authority</li>
+          <li><strong>Decision log published within 24hrs:</strong> every decision, rationale, and dissent recorded</li>
+          <li><strong>No deferred decisions:</strong> "more information needed" is a decision — define the information required and the deadline</li>
+          <li><strong>Portfolio view always visible:</strong> no initiative decided in isolation — opportunity cost always shown</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Investment Tiers</div>
+    <div class="s-title">Tiered approval — matching governance intensity to investment size</div>
+    <div class="g3">
+      <div class="card" style="border-left:3px solid var(--b1)">
+        <div class="card-icon">🔴</div>
+        <h3>Tier 1 · Strategic (&gt;$5M or high strategic risk)</h3>
+        <p>Board and Investment Committee approval. Full business case, independent review, executive sponsor at C-suite level.</p>
+        <ul>
+          <li>Board briefing paper required</li>
+          <li>Independent benefit validation</li>
+          <li>Quarterly Investment Committee reporting</li>
+          <li>EPMO Director accountable for governance</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b5)">
+        <div class="card-icon">🟡</div>
+        <h3>Tier 2 · Significant ($1M–$5M)</h3>
+        <p>Investment Committee approval. Standard business case, BU executive sponsor, monthly reporting.</p>
+        <ul>
+          <li>Investment Committee sign-off</li>
+          <li>Business case with 3-scenario sensitivity</li>
+          <li>Named benefit owner (BU, not EPMO)</li>
+          <li>Monthly IC reporting against milestones</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b4)">
+        <div class="card-icon">🟢</div>
+        <h3>Tier 3 · Operational (&lt;$1M)</h3>
+        <p>BU / Domain PMO approval within annual envelope. Lightweight business case. Quarterly EPMO visibility.</p>
+        <ul>
+          <li>BU approval within allocated envelope</li>
+          <li>Lightweight one-page business case</li>
+          <li>Quarterly EPMO portfolio aggregation</li>
+          <li>Escalate to Tier 2 if scope/cost expands beyond threshold</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b2)">Business Case Standard</div>
+    <div class="s-title">What a credible EPMO-level business case contains</div>
+    <table class="bp-table">
+      <thead><tr><th>Section</th><th>What it must answer</th><th>Common failure</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Strategic Alignment</span></td><td>Which strategic theme does this serve? What is the strategic alignment score? What happens if we don't do it?</td><td>Vague alignment claim — "supports our digital strategy" without scoring</td></tr>
+        <tr><td><span class="td-h">Problem Definition</span></td><td>What specific problem are we solving? What is the cost of the current state? What is the evidence base?</td><td>Solution looking for a problem — initiative defined before problem is validated</td></tr>
+        <tr><td><span class="td-h">Options Analysis</span></td><td>What are the three realistic options (including do-nothing)? Why is the recommended option preferred?</td><td>Single-option business cases — governance rubber-stamps rather than decides</td></tr>
+        <tr><td><span class="td-h">Benefit Hypothesis</span></td><td>What measurable outcomes will this deliver? What is the baseline? Who owns the benefit? When will it be realised?</td><td>Benefits defined as outputs not outcomes. No owner named. No baseline established.</td></tr>
+        <tr><td><span class="td-h">Financial Model</span></td><td>Total cost of ownership (3-year minimum). NPV / IRR / payback period. Three-scenario sensitivity (base, optimistic, pessimistic).</td><td>Optimistic single-scenario model. Ongoing operational costs excluded.</td></tr>
+        <tr><td><span class="td-h">Risk Assessment</span></td><td>Top 5 risks with likelihood, impact, mitigation, and owner. What is the residual risk after mitigation?</td><td>Risk list with no mitigations. Residual risk not assessed. No owner assigned.</td></tr>
+        <tr><td><span class="td-h">Dependencies</span></td><td>What other initiatives does this depend on? What does this block? Cross-BU impact?</td><td>Dependencies not mapped — discovered mid-delivery as blockers</td></tr>
+        <tr><td><span class="td-h">Delivery Approach</span></td><td>Predictive, adaptive, or hybrid? Why? What is the capacity requirement? Who delivers?</td><td>Delivery approach assumed to be waterfall regardless of initiative type</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="background:var(--b2d);border:1px solid rgba(124,58,237,0.2)">
+      <div class="callout-head" style="color:var(--b2)">⚠️ The Governance Trap</div>
+      <p style="color:rgba(200,180,255,0.85)">The most common EPMO governance failure is approving initiatives that have no credible benefit hypothesis — because the sponsor is senior enough that no one challenges the business case. The EPMO's authority comes from its willingness to send business cases back for strengthening. <strong>A business case that cannot define its benefit owner, its baseline, and its measurement approach is not ready for Investment Committee.</strong> Send it back. Every time. That consistency is what builds EPMO credibility.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 03 · DEPENDENCY & SEQUENCING ═══ -->
+<div class="panel" id="p-dp"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Blueprint 03</div>
+    <div class="s-title">Dependency & Sequencing Blueprint</div>
+    <p class="s-intro">At enterprise scale, the dependency surface is enormous — cross-BU, cross-technology, cross-vendor, and cross-regulatory. Unmanaged dependencies are the primary cause of enterprise programme failure. The EPMO owns the dependency view no domain PMO can see — the full picture across the change portfolio.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Dependency Taxonomy</div>
+    <div class="s-title">Five enterprise dependency types — and who resolves each</div>
+    <div class="g2">
+      <div class="card" style="border-left:3px solid var(--b3)">
+        <div class="card-icon">🔗</div>
+        <h3>Intra-Programme Dependencies</h3>
+        <p>Within a single programme — workstream A needs output from workstream B. Managed at programme level by the Programme Manager. Escalated to EPMO only if unresolved within one reporting cycle.</p>
+        <ul>
+          <li>Owner: Programme Manager</li>
+          <li>Forum: Programme board / weekly stand-up</li>
+          <li>EPMO role: visibility only unless escalated</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b2)">
+        <div class="card-icon">🌉</div>
+        <h3>Cross-Programme Dependencies</h3>
+        <p>Programme A cannot proceed until Programme B delivers a capability. The most common source of enterprise delivery failure. Must be resolved at EPMO level — no domain PMO has the authority.</p>
+        <ul>
+          <li>Owner: EPMO with both Programme Sponsors</li>
+          <li>Forum: Monthly Investment Committee</li>
+          <li>EPMO role: map, negotiate, escalate, sequence</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b1)">
+        <div class="card-icon">🏢</div>
+        <h3>Cross-BU Dependencies</h3>
+        <p>Initiative in BU A requires change from BU B — but BU B has no capacity or no incentive. The classic silo problem. Only resolvable at CEO level with EPMO framing the decision.</p>
+        <ul>
+          <li>Owner: CEO / COO with EPMO facilitation</li>
+          <li>Forum: Executive Leadership Team or Portfolio Review Board</li>
+          <li>EPMO role: make the dependency visible and the trade-off explicit</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b5)">
+        <div class="card-icon">🏭</div>
+        <h3>Technology Platform Dependencies</h3>
+        <p>Multiple business initiatives dependent on a platform capability that doesn't exist yet. The ICT PMO owns delivery — the EPMO owns the prioritisation and sequencing decision.</p>
+        <ul>
+          <li>Owner: CIO + EPMO</li>
+          <li>Forum: Investment Committee (funding) + ICT Steering (delivery)</li>
+          <li>EPMO role: surface the dependency before business cases are approved</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b4)">
+        <div class="card-icon">🤝</div>
+        <h3>External / Regulatory Dependencies</h3>
+        <p>Regulatory deadline, government policy, vendor contract, or market event that constrains programme sequencing. Cannot be controlled — only managed and planned around.</p>
+        <ul>
+          <li>Owner: EPMO + Legal/Compliance + relevant BU</li>
+          <li>Forum: Risk Committee + Investment Committee for material impact</li>
+          <li>EPMO role: maintain regulatory calendar, surface conflicts early</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--b6)">
+        <div class="card-icon">👥</div>
+        <h3>Resource / Capacity Dependencies</h3>
+        <p>Two initiatives competing for the same scarce resource — specialist talent, vendor capacity, or shared platform teams. The EPMO makes the sequencing trade-off explicit.</p>
+        <ul>
+          <li>Owner: EPMO + Resource Managers</li>
+          <li>Forum: Monthly IC for material conflicts</li>
+          <li>EPMO role: maintain enterprise capacity view that domain PMOs cannot see</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b3)">Sequencing Framework</div>
+    <div class="s-title">How the EPMO sequences the enterprise change portfolio</div>
+    <div class="matrix">
+      <div class="mx-cell">
+        <h4 style="color:var(--b3)">Sequencing Principles</h4>
+        <ul>
+          <li>Foundation before feature: platform and enabler investments before business features that depend on them</li>
+          <li>Regulatory before discretionary: non-negotiable compliance deadlines anchor the schedule; everything else fits around them</li>
+          <li>High-value, low-dependency first: initiatives with the most strategic value and fewest external dependencies get early slots</li>
+          <li>Capacity-paced: no more initiatives in parallel than the enterprise can actually absorb — change fatigue is real and measurable</li>
+          <li>Kill before you add: stopping an underperforming initiative creates capacity for something better — make this explicit</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b1)">EPMO Dependency Artifacts</h4>
+        <ul>
+          <li><strong>Enterprise Dependency Map:</strong> cross-programme, cross-BU dependencies. Refreshed monthly. Owned by EPMO.</li>
+          <li><strong>Regulatory Calendar:</strong> mandatory external deadlines that constrain sequencing. Maintained by EPMO + Legal.</li>
+          <li><strong>Enterprise Capacity View:</strong> demand vs. supply across all strategic programmes — the view no domain PMO has.</li>
+          <li><strong>Sequencing Roadmap:</strong> multi-year view of initiative timing, dependencies, and resource constraints. Reviewed quarterly.</li>
+          <li><strong>Conflict Register:</strong> dependency conflicts with owner, resolution status, and escalation path.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 04 · ENTERPRISE FUNDING ═══ -->
+<div class="panel" id="p-fi"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Blueprint 04</div>
+    <div class="s-title">Enterprise Funding Blueprint</div>
+    <p class="s-intro">Enterprise funding governance is where the EPMO has the highest leverage and the most political resistance. Moving from annual project-budget approval to adaptive portfolio funding requires CFO partnership, investment discipline, and the courage to stop funding underperforming initiatives. The EPMO that can execute this shift becomes indispensable to the CEO and Board.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Funding Evolution</div>
+    <div class="s-title">From project funding to portfolio funding — the shift that matters most</div>
+    <div class="matrix">
+      <div class="mx-cell">
+        <h4 style="color:#ff5555">Traditional Project Funding</h4>
+        <ul>
+          <li>Annual budget cycle — decisions made 12+ months ahead of delivery</li>
+          <li>Funding tied to defined project scope — change is expensive and slow</li>
+          <li>Output accountability: "Did we deliver the scope and close the project?"</li>
+          <li>Teams disbanded at project close — capability and knowledge lost</li>
+          <li>Finance as gatekeeper — every change requires a new business case</li>
+          <li>Portfolio optimisation impossible — silos protect their budget</li>
+          <li>Zombie projects: funded initiatives that have lost strategic relevance but continue because stopping is hard</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:var(--b4)">Portfolio / Adaptive Funding</h4>
+        <ul>
+          <li>Annual envelopes by strategic theme — quarterly reallocation based on performance</li>
+          <li>Funding follows value — high-performing initiatives get more; underperformers get less or stop</li>
+          <li>Outcome accountability: "Did we move the strategic measure?"</li>
+          <li>Long-lived teams and product capabilities — investment compounds over time</li>
+          <li>Finance as portfolio partner — participatory reallocation at quarterly reviews</li>
+          <li>Cross-BU optimisation: the EPMO can redirect funding where it creates most value</li>
+          <li>Explicit kill criteria: initiatives stopped when they no longer justify investment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Portfolio Budget Architecture</div>
+    <div class="s-title">How to structure the enterprise change budget</div>
+    <div class="g2">
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">🎯</div>
+        <h3>Strategic Change Investment</h3>
+        <p>Discretionary investment in initiatives that advance strategic priorities. The primary value-creation bucket. Governed by strategic alignment score and benefit hypothesis.</p>
+        <ul>
+          <li>Allocated by strategic theme — not by business unit or function</li>
+          <li>Quarterly reallocation based on performance data</li>
+          <li>Kill criteria defined before funding committed</li>
+          <li>Benefit owner in the business — not the EPMO</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">⚖️</div>
+        <h3>Regulatory & Compliance Investment</h3>
+        <p>Non-discretionary — mandated by law, regulation, or contractual obligation. Must be funded before discretionary work. Zero optionality.</p>
+        <ul>
+          <li>Tracked separately — never cannibalise strategic change budget</li>
+          <li>EPMO maintains regulatory calendar: upcoming mandates, deadlines, costs</li>
+          <li>Non-compliance cost quantified and presented to Board annually</li>
+          <li>Regulatory risk used to justify early investment — not reactive spend</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">🔧</div>
+        <h3>Enabler & Foundation Investment</h3>
+        <p>Platform, data, architecture, and capability investments that unlock future strategic initiatives. Chronically underfunded — and the most consequential gap.</p>
+        <ul>
+          <li>Target: 20–30% of strategic change budget</li>
+          <li>EPMO frames as "investment multiplier" not overhead</li>
+          <li>Technology debt: quantify the delivery cost of not investing</li>
+          <li>AI readiness: data foundation investment belongs here</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">🧪</div>
+        <h3>Innovation & Experimentation</h3>
+        <p>Time-boxed exploration. Produces learning and option value — not necessarily production capability. Governed by hypothesis and time-box, not ROI expectation.</p>
+        <ul>
+          <li>Ring-fenced: typically 5–10% of strategic change budget</li>
+          <li>Time-box standard: 8–12 weeks per experiment</li>
+          <li>Kill criteria honoured — pilot purgatory is a governance failure</li>
+          <li>Learning shared across portfolio — EPMO owns knowledge management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b4)">Stopping Investments</div>
+    <div class="s-title">The hardest EPMO decision — and why it matters more than approvals</div>
+    <div class="callout" style="background:var(--b4d);border:1px solid rgba(5,150,105,0.2)">
+      <div class="callout-head" style="color:var(--b4)">📌 The Stop Decision</div>
+      <p style="color:rgba(160,255,220,0.85)">The EPMO earns more authority from stopping one investment that no longer delivers value than from approving ten new ones. Every organisation has zombie programmes — funded initiatives that have lost strategic relevance, are behind schedule, over budget, or have been superseded by events. They continue because the sponsor is senior, the sunk cost argument is persuasive, and the political cost of stopping is visible while the opportunity cost is invisible. <strong>The EPMO's role is to make the opportunity cost visible.</strong> "Continuing to invest $Xm in Programme Y consumes capital that could deliver $Zm in outcome Z. Here is the data. Here is the recommendation." Then let the Investment Committee decide — but make the case clearly and often.</p>
+    </div>
+    <div class="checklist">
+      <div class="cl-item"><input type="checkbox" id="f1"><label for="f1"><strong>Define kill criteria at approval — not mid-delivery</strong>Every investment approved by the Investment Committee has documented kill criteria: the performance thresholds, benefit trajectory signals, or external events that would trigger a stop recommendation. Agreed before funding, not discovered when the programme is already in trouble.</label></div>
+      <div class="cl-item"><input type="checkbox" id="f2"><label for="f2"><strong>Quarterly stop/continue/pivot review</strong>At every quarterly Portfolio Review, the EPMO presents a stop/continue/pivot recommendation for every initiative in the portfolio — not just the ones that are Red. The question is always: does this investment still represent the best use of this capital?</label></div>
+      <div class="cl-item"><input type="checkbox" id="f3"><label for="f3"><strong>Sunk cost argument handled explicitly</strong>The investment already made is irrelevant to the stop decision. The only question is whether future investment will deliver future value. The EPMO frames every stop conversation in future terms — not past spend.</label></div>
+      <div class="cl-item"><input type="checkbox" id="f4"><label for="f4"><strong>Stop decisions documented and communicated</strong>Every stopped initiative has a documented rationale, a communication plan for affected teams and stakeholders, and a lessons-learned capture. Stops are portfolio management decisions — not failures requiring blame.</label></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ 05 · BENEFITS REALISATION ═══ -->
+<div class="panel" id="p-br"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">Blueprint 05</div>
+    <div class="s-title">Enterprise Benefits Realisation Blueprint</div>
+    <p class="s-intro">Enterprise-scale benefits realisation is the EPMO's most visible accountability to the Board and CFO. The question is not "did we deliver the project?" but "did the enterprise receive the value it invested in?" These are rarely the same answer — and the gap between them is where the EPMO proves its worth.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">Enterprise Benefit Architecture</div>
+    <div class="s-title">Three measurement levels — project, programme, and portfolio</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b3)">
+        <div class="card-icon">📋</div>
+        <h3>Project-Level Benefits</h3>
+        <p>Specific, measurable outputs and direct outcomes from individual projects. Tracked by Project/Programme Manager with EPMO oversight.</p>
+        <ul>
+          <li>Defined in business case: baseline + target + measurement method</li>
+          <li>Benefit owner: business unit leader — not the PM</li>
+          <li>Tracking: post-implementation review at 3, 6, 12 months</li>
+          <li>Reported to: Programme Board / ICT Steering</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b2)">
+        <div class="card-icon">🗂️</div>
+        <h3>Programme-Level Benefits</h3>
+        <p>Aggregated outcomes across related projects. Often greater than sum of parts — or reveals interdependencies that prevent realisation.</p>
+        <ul>
+          <li>Benefits map: which projects contribute to which programme outcomes</li>
+          <li>Dependency tracking: benefit A cannot be realised until project B delivers</li>
+          <li>Change readiness: adoption determines realisation — track both</li>
+          <li>Reported to: Investment Committee monthly</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">💼</div>
+        <h3>Portfolio-Level Benefits</h3>
+        <p>Strategic outcome achievement across the full enterprise change portfolio. The Board-level view. Links investment to strategic performance.</p>
+        <ul>
+          <li>Strategic theme benefit performance: are we moving the measures that matter?</li>
+          <li>Portfolio ROI: aggregate benefit value vs. total portfolio investment</li>
+          <li>Strategic alignment score: % of portfolio delivering against strategic priorities</li>
+          <li>Reported to: Board quarterly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b5)">Benefits Governance</div>
+    <div class="s-title">The structural requirements for enterprise benefits realisation</div>
+    <table class="bp-table">
+      <thead><tr><th>Requirement</th><th>Standard</th><th>Who enforces</th><th>Consequence of failure</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Benefit hypothesis at Gate 1</span></td><td>Measurable outcome, baseline, owner, and measurement method defined before business case development begins</td><td>EPMO — gate 1 will not open without it</td><td>Business case not progressed to Investment Committee</td></tr>
+        <tr><td><span class="td-h">Benefit owner named</span></td><td>A named business unit leader — not the PM, not the EPMO — accountable for realisation</td><td>EPMO + Investment Committee approval condition</td><td>Benefit automatically marked "at risk" — no owner = no realisation</td></tr>
+        <tr><td><span class="td-h">Baseline established</span></td><td>Current-state measurement taken before delivery begins. Finance-validated where financial benefit claimed.</td><td>EPMO with Finance</td><td>Cannot measure improvement without a baseline. Report as "unmeasured" to Board.</td></tr>
+        <tr><td><span class="td-h">Post-implementation review schedule</span></td><td>Reviews at 3, 6, 12, and 24 months post go-live — mandatory, not optional</td><td>EPMO schedules and owns</td><td>Benefit status reported as "not tracked" — triggers escalation to IC sponsor</td></tr>
+        <tr><td><span class="td-h">Portfolio benefit dashboard</span></td><td>Live dashboard: all active investments, benefit targets, actuals-to-date, and forecast to realisation</td><td>EPMO owns and maintains</td><td>Board and IC flying blind — investment decisions made without performance data</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+
+<!-- ═══ 06 · CHANGE PORTFOLIO ═══ -->
+<div class="panel" id="p-ch"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">Blueprint 06</div>
+    <div class="s-title">Change Portfolio Blueprint</div>
+    <p class="s-intro">The enterprise change portfolio is the full inventory of transformation initiatives underway or planned across all business units. The EPMO's unique value is seeing and governing the change portfolio as a whole — managing cumulative change load, change sequencing, and the organisation's finite capacity to absorb transformation.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">Change Capacity</div>
+    <div class="s-title">The constraint nobody budgets for — organisational change absorption</div>
+    <div class="callout" style="background:var(--b6d);border:1px solid rgba(147,51,234,0.2)">
+      <div class="callout-head" style="color:var(--b6)">📌 The Change Saturation Problem</div>
+      <p style="color:rgba(220,180,255,0.85)">Every organisation has a finite capacity to absorb change. When multiple major transformations run simultaneously — ERP replacement, operating model redesign, AI implementation, regulatory programme — the cumulative impact on staff overwhelms the organisation's ability to adopt any of them. Benefits are not realised because people cannot change fast enough. The EPMO's role is to make this invisible constraint visible to the Board and sequence the change portfolio within organisational capacity — not just within financial and resource capacity.</p>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <h3>Measuring Change Load</h3>
+        <ul>
+          <li><strong>Change impact assessment:</strong> for every initiative, rate the breadth (how many people affected) and depth (how much their work changes) of impact</li>
+          <li><strong>Business unit change heat map:</strong> which BUs are experiencing the highest cumulative change load? This is where realisation risk concentrates.</li>
+          <li><strong>Change readiness score:</strong> quarterly survey — how ready are affected teams to adopt the changes in flight?</li>
+          <li><strong>Adoption rate tracking:</strong> post go-live, are people actually using the new capability? Low adoption = benefit not realised regardless of delivery success</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Managing Change Sequencing</h3>
+        <ul>
+          <li><strong>Change moratorium periods:</strong> protect high-pressure business periods (financial year-end, peak trading) from major go-lives</li>
+          <li><strong>Sequencing by BU load:</strong> don't deploy three major changes to the same business unit in the same quarter — even if each is individually ready</li>
+          <li><strong>Change champion network:</strong> embedded in each BU — the EPMO's intelligence on change readiness and adoption</li>
+          <li><strong>Benefits delay tracking:</strong> if adoption is low, benefits are delayed — report this to Investment Committee, not just to the change team</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b6)">Transformation Programmes</div>
+    <div class="s-title">Large-scale transformation governance — what the EPMO adds</div>
+    <table class="bp-table">
+      <thead><tr><th>Transformation type</th><th>EPMO governance role</th><th>Critical success factor</th><th>Most common failure</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Digital Transformation</span>Enterprise-wide technology and process change</td><td>Portfolio governance, benefit tracking, technology dependency mapping, cross-BU sequencing</td><td>Business ownership — not an IT programme with business involvement</td><td>Technology delivered; business processes and behaviours unchanged. Benefits never realised.</td></tr>
+        <tr><td><span class="td-h">M&amp;A Integration</span>Post-merger business and system integration</td><td>Integration portfolio governance, Day 1 readiness tracking, synergy benefit realisation</td><td>Speed — integration value deteriorates with time</td><td>Integration runs for 3+ years; synergies evaporate; two organisations never truly combine</td></tr>
+        <tr><td><span class="td-h">Operating Model Change</span>Restructure of how the organisation works</td><td>Change impact governance, redundancy and capability transition, process redesign sequencing</td><td>Executive sponsorship visible and sustained throughout — not just at launch</td><td>Restructure announced; operating model never actually changes. People revert to old behaviours.</td></tr>
+        <tr><td><span class="td-h">Regulatory Programme</span>Mandated compliance transformation</td><td>Regulatory deadline governance, cross-BU coordination, Board assurance reporting</td><td>Early start — regulatory programmes always take longer than expected</td><td>Compliance achieved at go-live; sustainable compliance operating model never embedded</td></tr>
+        <tr><td><span class="td-h">AI Transformation</span>Enterprise AI capability and operating model change</td><td>AI portfolio governance, ethics oversight coordination, AI benefit realisation</td><td>Data foundation investment before AI feature investment</td><td>AI tools deployed; organisational workflows unchanged. Individual output up; enterprise outcomes flat.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+
+<!-- ═══ 07 · AI-AUGMENTED EPMO ═══ -->
+<div class="panel" id="p-ai"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">Blueprint 07</div>
+    <div class="s-title">AI-Augmented EPMO Blueprint</div>
+    <p class="s-intro">AI is transforming what an EPMO can see and how fast it can act. Predictive analytics, agentic portfolio monitoring, and AI-assisted scenario planning are moving the EPMO from a reporting function to a real-time portfolio intelligence engine. The constraint is not the AI — it is the quality of the data the EPMO feeds it.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">AI Capability Map</div>
+    <div class="s-title">What AI does in the EPMO — and what remains irreducibly human</div>
+    <div class="g2">
+      <div class="card" style="border-top:2px solid var(--b7)">
+        <div class="card-icon">🤖</div>
+        <h3>AI Does (2026)</h3>
+        <ul>
+          <li><strong>Predictive benefit forecasting:</strong> AI models trained on historical programme data predict benefit realisation probability at current trajectory — before the IC meeting</li>
+          <li><strong>Portfolio scenario modelling:</strong> instant modelling of "what if we stop Programme X and redirect the capital?" — across dependencies and capacity</li>
+          <li><strong>Risk signal detection:</strong> AI monitors project data streams for early warning signals — budget variance trend, velocity drop, sentiment decline in communications</li>
+          <li><strong>Automated portfolio reporting:</strong> AI aggregates data from all domain PMOs, generates draft portfolio health report — EPMO reviews and contextualises</li>
+          <li><strong>Dependency conflict detection:</strong> AI maps cross-programme dependencies and flags conflicts before they become blockers</li>
+          <li><strong>Business case analysis:</strong> AI scores incoming business cases against strategic alignment criteria and flags missing elements</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">👤</div>
+        <h3>Human Does (Always)</h3>
+        <ul>
+          <li><strong>Investment decisions:</strong> AI provides the intelligence; humans make the call — fund, stop, or pivot</li>
+          <li><strong>Political navigation:</strong> cross-BU conflict, sponsor relationships, and the organisational dynamics that determine whether decisions stick</li>
+          <li><strong>Ethical judgment:</strong> AI governance, responsible AI investment decisions, and the human accountability that regulation requires</li>
+          <li><strong>Board relationship:</strong> the EPMO Director's credibility with the Board is irreducibly personal — no AI substitutes for trusted judgment</li>
+          <li><strong>Difficult conversations:</strong> stopping a programme, challenging a senior sponsor's business case, escalating to CEO level</li>
+          <li><strong>Contextual interpretation:</strong> AI flags the signal; the EPMO Director understands the organisational context that determines what it means</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b7)">Data Foundation</div>
+    <div class="s-title">The prerequisite — EPMO data architecture for AI</div>
+    <div class="callout" style="background:var(--b7d);border:1px solid rgba(2,132,199,0.2)">
+      <div class="callout-head" style="color:var(--b7)">⚠️ The Data Problem</div>
+      <p style="color:rgba(180,230,255,0.85)">Only 14% of IT leaders are confident their data is properly governed for AI — and the EPMO data problem is worse than IT, because portfolio data is fragmented across domain PMOs, finance systems, HR platforms, and project tools that were never designed to integrate. <strong>Before investing in AI portfolio analytics, the EPMO must invest in data standardisation.</strong> Common data definitions across all domain PMOs. Consistent project health fields. Financial actuals integrated from the GL. Benefits data accessible from operational systems. This is unglamorous work. It is also the work that determines whether AI delivers portfolio intelligence or just faster noise.</p>
+    </div>
+    <table class="bp-table">
+      <thead><tr><th>Data domain</th><th>Source systems</th><th>EPMO need</th><th>Integration priority</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Portfolio & Project Status</span></td><td>Domain PPM tools (Planview, ServiceNow, Jira, Azure DevOps)</td><td>Consistent RAG, milestone, and spend data across all domain PMOs</td><td>Critical — without this, portfolio view is manual and stale</td></tr>
+        <tr><td><span class="td-h">Financial Actuals</span></td><td>General Ledger, ERP (SAP, Oracle)</td><td>Actual spend vs. approved budget — by project, programme, and portfolio theme</td><td>Critical — business cases are unvalidatable without financial actuals</td></tr>
+        <tr><td><span class="td-h">Capacity & Resource</span></td><td>HRIS (Workday, SAP HCM), resource management tools</td><td>Enterprise demand vs. supply across all strategic programmes</td><td>High — capacity conflicts invisible without cross-BU view</td></tr>
+        <tr><td><span class="td-h">Benefits & KPIs</span></td><td>Operational systems, BI platforms, finance reporting</td><td>Benefit actuals from the systems where value is actually measured</td><td>High — benefit realisation cannot be tracked without operational data access</td></tr>
+        <tr><td><span class="td-h">Risk & Issues</span></td><td>Domain PMO risk registers, GRC platforms</td><td>Aggregated enterprise risk view — cross-programme and cross-BU</td><td>Medium — aggregate view requires consistent risk taxonomy across domains</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div>
+
+<!-- ═══ 08 · MATURITY & PERFORMANCE ═══ -->
+<div class="panel" id="p-mt"><div class="wrap">
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Blueprint 08</div>
+    <div class="s-title">EPMO Maturity & Performance Blueprint</div>
+    <p class="s-intro">The EPMO must demonstrate its own value as rigorously as it demands benefit cases from the programmes it governs. Most EPMOs measure themselves on activity — number of governance forums, volume of reports produced, PMO headcount. The ones that earn sustained investment measure themselves on outcomes.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">Maturity Model</div>
+    <div class="s-title">Four-stage EPMO maturity — where you are and what the next move is</div>
+    <table class="bp-table">
+      <thead><tr><th>Stage</th><th>Characteristics</th><th>Primary value</th><th>Limiting factor</th><th>Next move</th></tr></thead>
+      <tbody>
+        <tr><td><span class="td-h">Stage 1 · Establishing</span>Project registry and reporting</td><td>Centralised project list. Basic status reporting. No portfolio prioritisation.</td><td>Visibility — executives can see what is running</td><td>No authority. No standardisation. No benefit tracking.</td><td>Standardise business case template and stage gate process. Establish Investment Committee.</td></tr>
+        <tr><td><span class="td-h">Stage 2 · Governing</span>Standards and governance in place</td><td>Stage gates enforced. Business case standard applied. Portfolio reporting consistent.</td><td>Governance — investment decisions made through a defined process</td><td>Governance seen as overhead. Benefits not tracked. No cross-BU sequencing.</td><td>Mandate benefit ownership. Build benefits tracking. Introduce quarterly portfolio review.</td></tr>
+        <tr><td><span class="td-h">Stage 3 · Optimising</span>Portfolio intelligence and rebalancing</td><td>Quarterly portfolio rebalancing. Benefits tracking live. Cross-BU dependency management. Stops happen.</td><td>Optimisation — portfolio allocation shifts to highest-value initiatives</td><td>Data quality limits AI. Change capacity not managed. Board engagement inconsistent.</td><td>Invest in data integration. Build change capacity model. Establish Board-level portfolio reporting.</td></tr>
+        <tr><td><span class="td-h">Stage 4 · Strategic</span>Strategy execution engine</td><td>Real-time portfolio intelligence. Predictive analytics. Board confidence in EPMO. EPMO as CEO strategic partner.</td><td>Strategic leverage — EPMO accelerates strategy execution measurably</td><td>Sustaining executive sponsorship. Keeping pace with strategic change rate.</td><td>Continuous improvement. EPMO capability investment as a portfolio item. External benchmarking.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">EPMO KPIs</div>
+    <div class="s-title">Three KPIs that matter — and the ones that don't</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">🎯</div>
+        <h3>Strategic Alignment Score</h3>
+        <p>What % of the active portfolio investment is aligned to current strategic themes? Target: &gt;85%.</p>
+        <ul>
+          <li>Measured: at each quarterly portfolio review</li>
+          <li>Rising score = EPMO is successfully directing investment to strategic priorities</li>
+          <li>Falling score = zombie projects consuming budget or strategy has shifted without portfolio rebalancing</li>
+          <li>Board language: "85 cents of every dollar invested is directly serving our strategic priorities"</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">💰</div>
+        <h3>Benefits Realisation Rate</h3>
+        <p>% of committed benefits actually delivered, measured at 12 months post go-live. Target: &gt;75%.</p>
+        <ul>
+          <li>Measured: quarterly against post-implementation reviews</li>
+          <li>High rate = business cases are credible and benefit ownership is genuine</li>
+          <li>Low rate = business cases are optimistic and benefit owners are not accountable</li>
+          <li>Board language: "We delivered 78% of the value we committed to this year's portfolio"</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b4)">
+        <div class="card-icon">📊</div>
+        <h3>Portfolio Health Index</h3>
+        <p>Composite score: % of portfolio on track (schedule, budget, benefit), at risk, or in distress. Target: &gt;70% on track.</p>
+        <ul>
+          <li>Measured: monthly from portfolio dashboard</li>
+          <li>High health = portfolio is well-governed and realistically planned</li>
+          <li>Low health = either governance is weak or the portfolio is over-committed</li>
+          <li>Board language: "72% of our change portfolio is on track. Here are the 5 programmes requiring Board attention."</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="background:var(--b8d);border:1px solid rgba(22,163,74,0.2)">
+      <div class="callout-head" style="color:var(--b8)">🚫 KPIs That Don't Indicate EPMO Value</div>
+      <p style="color:rgba(180,255,200,0.85)">Number of projects in the portfolio register. Number of governance forums held. Volume of status reports produced. PMO headcount. These are activity metrics — they measure effort, not value. An EPMO that presents activity metrics to the Board is signalling that it does not understand its own mandate. <strong>Present outcome metrics. Always. Only.</strong></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:var(--b8)">EPMO Implementation Checklist</div>
+    <div class="s-title">Building or rebuilding an EPMO — the twelve-step sequence</div>
+    <div class="checklist">
+      <div class="cl-item"><input type="checkbox" id="m1"><label for="m1"><strong>Secure CEO mandate — not CIO or CFO alone</strong>The EPMO needs cross-BU authority. Only the CEO can grant it. Without a clear mandate from the top, the EPMO becomes an advisory function that business units ignore when it inconveniences them.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m2"><label for="m2"><strong>Establish the reporting line</strong>EPMO Director reports to CEO or COO — not to CIO (creates IT-first bias) or CFO (creates financial compliance focus). The reporting line determines the authority and the perceived mandate.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m3"><label for="m3"><strong>Design the Investment Committee — membership, mandate, cadence</strong>Maximum 8 members. CEO chairs or COO chairs. Decisions only — no status. Decision log published within 24hrs. This is the governance engine; design it carefully before the first meeting.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m4"><label for="m4"><strong>Define investment tiers and approval thresholds</strong>What requires Board approval? Investment Committee? BU approval within envelope? Document it, get CFO and CEO sign-off, and enforce it consistently from day one.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m5"><label for="m5"><strong>Establish the business case standard</strong>One template. Eight sections. Non-negotiable benefit hypothesis, owner, and baseline requirement. Published, communicated, and enforced at Gate 1 — not introduced mid-way through a business case.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m6"><label for="m6"><strong>Build the portfolio inventory — starting with what exists</strong>Before governing future investment, understand current investment. Full inventory: every active initiative, its strategic alignment, current status, budget, benefit hypothesis, and owner. This is almost always a sobering exercise.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m7"><label for="m7"><strong>Establish the benefits ownership model</strong>Every initiative: named benefit owner in the business. Not the PM. Not the EPMO. A business unit leader who is accountable for realisation and who reports to the IC on benefit performance.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m8"><label for="m8"><strong>Stand up the portfolio dashboard</strong>Live — not a PowerPoint updated the night before the IC meeting. Integrated with domain PMO tools where possible. Green/Amber/Red against objective criteria, visible to all Investment Committee members between meetings.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m9"><label for="m9"><strong>Run the first quarterly portfolio review</strong>Present the current portfolio against strategic themes. Identify the misaligned investments. Make the first stop recommendation. This is the moment the EPMO establishes whether it has genuine authority or advisory status.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m10"><label for="m10"><strong>Integrate with domain PMOs — handshake, not takeover</strong>Domain PMOs (ICT, Finance, Operations) continue to manage delivery. The EPMO sets the portfolio governance standards they operate within and receives the portfolio intelligence it needs. Clear interface: what domain PMOs report to EPMO, and at what cadence.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m11"><label for="m11"><strong>Invest in data integration</strong>The EPMO cannot govern what it cannot see. Priority integration: PPM tools → financial actuals → HR capacity data → operational benefit KPIs. This is a 6–18 month investment. Start immediately.</label></div>
+      <div class="cl-item"><input type="checkbox" id="m12"><label for="m12"><strong>Measure and report EPMO value quarterly</strong>Strategic Alignment Score. Benefits Realisation Rate. Portfolio Health Index. Presented to CEO and Board quarterly. The EPMO holds itself to the same benefit standard it imposes on the programmes it governs.</label></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="footer">
+  <div><strong>Enterprise PMO Blueprint Wiki · 2026</strong> — Strategic Portfolio · Investment Governance · Dependency & Sequencing · Enterprise Funding · Benefits Realisation · Change Portfolio · AI-Augmented EPMO · Maturity & Performance</div>
+  <div>Sources: PMI Pulse 2025 · Gartner SPM 2026 · North Highland EPMO Best Practices · Planview EPMO Framework · Umbrex EPMO Model · Planisware PMO Governance 2026</div>
+</div>
+
+<script>
+const btns=document.querySelectorAll('.nav-btn');
+const panels=document.querySelectorAll('.panel');
+btns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const t=btn.dataset.p;
+    btns.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p-'+t)?.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+  const k='epmo-'+cb.id;
+  if(localStorage.getItem(k)==='true')cb.checked=true;
+  cb.addEventListener('change',()=>localStorage.setItem(k,cb.checked));
+});
+</script>
+</body>
+</html>
+
+<!-- ═══ 09 · EPMO OPERATING MODEL ═══ -->
+<div class="panel" id="p-om"><div class="wrap">
+
+  <div class="section">
+    <div class="s-label" style="color:#22d3ee">Blueprint 09</div>
+    <div class="s-title">EPMO Operating Model</div>
+    <p class="s-intro">The EPMO Operating Model defines how the EPMO functions as an organisation — its internal structure, roles, workflows, decision cadences, and interfaces with domain PMOs and the C-suite. Most EPMOs have a governance framework but not an operating model. The difference: governance says what decisions get made. The operating model says how the EPMO actually runs day to day to make them.</p>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:#22d3ee">The Operating Model at a Glance</div>
+    <div class="s-title">Six components of the EPMO operating model</div>
+    <div class="g3">
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">🎯</div>
+        <h3>1 · Mandate & Positioning</h3>
+        <p>The EPMO's defined purpose, authority level, reporting line, and scope boundary. Without a clear mandate, every conversation about authority becomes a negotiation.</p>
+      </div>
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">👥</div>
+        <h3>2 · Structure & Roles</h3>
+        <p>The EPMO team composition, role accountabilities, and the interface model with domain PMOs. Who does what — and what the EPMO explicitly does not do.</p>
+      </div>
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">🔄</div>
+        <h3>3 · Operating Rhythm</h3>
+        <p>The cadence of forums, reviews, and decisions that keeps the EPMO functioning. What meets, when, who attends, and what decision or output it produces.</p>
+      </div>
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">🌐</div>
+        <h3>4 · Domain PMO Interface</h3>
+        <p>The handshake between the EPMO and domain PMOs (ICT, Finance, Operations). What flows up, what stays down, and how conflicts are resolved.</p>
+      </div>
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">🤖</div>
+        <h3>5 · AI-Augmented Operations</h3>
+        <p>How the EPMO uses AI to move from reporting function to real-time portfolio intelligence engine — and the data prerequisites that make it work.</p>
+      </div>
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">📊</div>
+        <h3>6 · EPMO Performance</h3>
+        <p>How the EPMO measures its own performance — the three KPIs that matter, the ones that don't, and the quarterly value demonstration cadence.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:#22d3ee">Component 1 — Mandate & Positioning</div>
+    <div class="s-title">The four structural decisions that determine EPMO effectiveness</div>
+    <table class="bp-table">
+      <thead><tr><th>Decision</th><th>Options</th><th>Recommendation</th><th>Consequence of getting it wrong</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="td-h">Reporting Line</span>Who does the EPMO Director report to?</td>
+          <td>CEO / COO / CFO / CIO / Chief Strategy Officer</td>
+          <td><strong>CEO or COO.</strong> The reporting line is the authority line. CIO reporting creates ICT-first bias. CFO reporting creates financial compliance focus. Only CEO/COO grants genuine cross-BU mandate.</td>
+          <td>EPMO perceived as ICT's PMO or Finance's control function. Business units do not engage. Authority is advisory, not structural.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">Authority Model</span>What can the EPMO decide unilaterally?</td>
+          <td>Advisory / Controlling / Directive</td>
+          <td><strong>Controlling with hard stops.</strong> EPMO recommends; Investment Committee decides. But EPMO can block a business case from IC until it meets the standard — that veto is essential.</td>
+          <td>Advisory only: EPMO becomes a reporting function. Directive: EPMO becomes the bottleneck. Controlling with no hard stops: standards are optional.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">Scope Boundary</span>Which initiatives fall under EPMO governance?</td>
+          <td>All enterprise investment / Above threshold / Strategic programmes only</td>
+          <td><strong>Tiered scope</strong> — all Tier 1 (&gt;$5M or high strategic risk), all cross-BU, all transformation programmes. Tier 3 (&lt;$1M) reported but not governed.</td>
+          <td>Too broad: EPMO drowns in operational noise. Too narrow: strategic misalignment goes ungoverned. The tier model gives both coverage and proportionality.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">EPMO Identity</span>How does the EPMO position itself to the organisation?</td>
+          <td>Compliance function / Portfolio manager / Strategy execution partner</td>
+          <td><strong>Strategy execution partner.</strong> The EPMO exists to help the organisation achieve its strategy — not to enforce governance for governance's sake. Every interaction should pass the test: "Does this help us execute strategy faster?"</td>
+          <td>Compliance identity: business units route around the EPMO. Portfolio manager identity: EPMO becomes a tracker. Strategy partner identity: EPMO earns trust and authority together.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:#22d3ee">Component 2 — Structure & Roles</div>
+    <div class="s-title">The EPMO team — roles, accountabilities, and what not to staff</div>
+    <div class="g2">
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">👤</div>
+        <h3>Core EPMO Roles</h3>
+        <ul>
+          <li><strong>EPMO Director:</strong> C-suite relationship, Investment Committee secretariat, portfolio intelligence, stop/continue/pivot recommendations. Business acumen is the non-negotiable requirement — only 18% of PMO professionals have it.</li>
+          <li><strong>Portfolio Analyst (×2–3):</strong> portfolio data, dashboard maintenance, business case quality review, benefits tracking, AI-assisted reporting. Context engineering is the 2026 critical skill.</li>
+          <li><strong>Benefits Realisation Manager:</strong> post-implementation review scheduling, benefit owner engagement, benefit actuals tracking, portfolio benefit dashboard.</li>
+          <li><strong>Change Portfolio Manager:</strong> enterprise change load mapping, change heat map, transformation programme governance, change capacity modelling.</li>
+          <li><strong>EPMO Coordinator:</strong> Investment Committee logistics, decision log publication, meeting records, standard templates and tooling management.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">🚫</div>
+        <h3>What the EPMO Does NOT Staff</h3>
+        <ul>
+          <li><strong>Project Managers:</strong> PMs belong to domain PMOs or delivery teams — not the EPMO. EPMO oversight ≠ EPMO delivery.</li>
+          <li><strong>Business Analysts:</strong> solution definition is a delivery function. EPMO governs the investment, not the solution design.</li>
+          <li><strong>Technical specialists:</strong> architecture, security, and data roles sit in ICT. EPMO draws on them for gate reviews — does not own them.</li>
+          <li><strong>Finance analysts:</strong> financial modelling support comes from Finance Business Partners. EPMO interprets financial data — does not produce it.</li>
+          <li><strong>The wrong kind of PM profile:</strong> EPMO Portfolio Analysts are data and governance specialists — not experienced delivery PMs who want less travel. Hire for analytical judgment, not delivery experience.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.2)">
+      <div class="callout-head" style="color:#22d3ee">📌 Right-Sizing the EPMO Team</div>
+      <p style="color:rgba(180,240,255,0.85)">For a large enterprise running 20–50 strategic programmes, the EPMO team is typically <strong>6–10 people</strong> — small by design. A large EPMO becomes a bureaucracy. A lean, high-capability EPMO that governs well is worth more than a large one that generates reports. The leverage is the Investment Committee authority and the portfolio intelligence — not the headcount. <cite index="68-1">Governance without cadence is just paperwork. The EPMO's operational cadence is what converts governance structure into real portfolio alignment.</cite></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:#22d3ee">Component 3 — Operating Rhythm</div>
+    <div class="s-title">The EPMO week, month, quarter, and year — what actually happens</div>
+    <table class="bp-table">
+      <thead><tr><th>Cadence</th><th>Forum</th><th>Participants</th><th>Duration</th><th>Output within 24hrs</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="td-h">Weekly</span>Portfolio health pulse</td>
+          <td>EPMO team internal</td>
+          <td>EPMO Director + Portfolio Analysts</td>
+          <td>60 min</td>
+          <td>Updated portfolio dashboard. Escalation register reviewed. Domain PMO data quality flags actioned.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">Weekly</span>Domain PMO sync</td>
+          <td>EPMO ↔ Domain PMO leads</td>
+          <td>EPMO Director + ICT PMO lead + other domain PMO leads</td>
+          <td>45 min</td>
+          <td>Cross-portfolio dependency conflicts surfaced. Escalation path agreed. Data quality issues corrected.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">Monthly</span>Investment Committee</td>
+          <td>IC — decisions only</td>
+          <td>CEO/COO (chair), CFO, CIO, rotating BU leaders, EPMO Director</td>
+          <td>90 min</td>
+          <td>Decision log published. Actions assigned with owners and due dates. Exception report on outstanding actions from prior IC.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">Monthly</span>Benefits clinic</td>
+          <td>EPMO + Benefit Owners</td>
+          <td>EPMO Benefits Manager + named benefit owners for programmes due PIR</td>
+          <td>60 min</td>
+          <td>Benefit actuals updated. At-risk benefits escalated to IC. PIR schedule confirmed.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">Quarterly</span>Portfolio Review Board</td>
+          <td>Full portfolio rebalancing</td>
+          <td>CEO/COO, CFO, CIO, all BU leaders, EPMO Director</td>
+          <td>2–3 hrs</td>
+          <td>Rebalanced portfolio with funded/deferred/stopped decisions. Updated strategic alignment scores. Investment Committee brief for next quarter.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">Quarterly</span>EPMO value report</td>
+          <td>CEO brief</td>
+          <td>EPMO Director → CEO (1:1 or written)</td>
+          <td>30 min or async</td>
+          <td>Three KPIs: Strategic Alignment Score, Benefits Realisation Rate, Portfolio Health Index. Trend, explanation, and next quarter focus.</td>
+        </tr>
+        <tr>
+          <td><span class="td-h">Annually</span>Strategy-to-portfolio translation</td>
+          <td>Strategic planning session</td>
+          <td>Board + Executive Leadership + EPMO Director</td>
+          <td>Full day</td>
+          <td>Annual portfolio plan. Investment envelopes by strategic theme. 3-year sequencing roadmap. Capacity forecast.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:#22d3ee">Component 4 — Domain PMO Interface</div>
+    <div class="s-title">The EPMO ↔ Domain PMO handshake — what flows where</div>
+    <p class="s-intro">The EPMO and domain PMOs (ICT, Finance, Operations, HR) are not in competition. They are a federated system. The EPMO sets portfolio standards and governs strategic investment. Domain PMOs own delivery governance within their function. The interface must be explicit — ambiguity creates duplication and conflict.</p>
+    <div class="matrix">
+      <div class="mx-cell">
+        <h4 style="color:#22d3ee">Domain PMO → EPMO (flows up)</h4>
+        <ul>
+          <li>Weekly portfolio health status — RAG, budget actuals, milestone, top risks</li>
+          <li>New initiative intake — business case submitted to EPMO for gate 1 assessment</li>
+          <li>Escalations — risks or issues beyond domain PMO authority or tolerance</li>
+          <li>Cross-domain dependency flags — dependencies on other BUs or platforms</li>
+          <li>Benefit actuals — post-implementation performance data from operational systems</li>
+          <li>Resource conflict alerts — capacity constraints requiring portfolio-level arbitration</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:#22d3ee">EPMO → Domain PMO (flows down)</h4>
+        <ul>
+          <li>Investment Committee decisions — approved, deferred, stopped, or modified</li>
+          <li>Portfolio rebalancing instructions — funding shifts, priority changes</li>
+          <li>Standards and templates — business case format, RAG criteria, benefit category taxonomy</li>
+          <li>Cross-domain dependency resolutions — negotiated outcomes the domain PMO must implement</li>
+          <li>Governance audit results — compliance with EPMO standards, remediation required</li>
+          <li>Portfolio sequencing guidance — which initiatives to prioritise given enterprise capacity</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:#b91c1c">Never ambiguous (document these explicitly)</h4>
+        <ul>
+          <li>Who approves scope changes: domain PMO within tolerance; EPMO (IC) above it</li>
+          <li>Who owns the benefit: business unit — not domain PMO, not EPMO</li>
+          <li>Who stops a programme: IC decision, EPMO recommendation — domain PMO cannot unilaterally stop</li>
+          <li>Who resolves a cross-BU resource conflict: EPMO arbitrates with IC escalation if unresolved</li>
+          <li>Who communicates Investment Committee decisions to project teams: domain PMO — not EPMO</li>
+        </ul>
+      </div>
+      <div class="mx-cell">
+        <h4 style="color:#16a34a">Conflict resolution protocol</h4>
+        <ul>
+          <li>Step 1: Domain PMO leads resolve directly (1 week SLA)</li>
+          <li>Step 2: EPMO Director mediates (1 week SLA)</li>
+          <li>Step 3: Escalated to IC with EPMO recommendation and decision options</li>
+          <li>Step 4: IC decides at next scheduled meeting (maximum 4 week escalation path)</li>
+          <li>Never: conflicts absorbed silently at domain level — this creates invisible portfolio risk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:#22d3ee">Component 5 — AI-Augmented EPMO Operations</div>
+    <div class="s-title">What AI does in EPMO day-to-day operations — and what the human must retain</div>
+    <div class="g2">
+      <div class="card" style="border-top:2px solid #22d3ee">
+        <div class="card-icon">🤖</div>
+        <h3>AI Handles (with human review)</h3>
+        <ul>
+          <li><strong>Portfolio health narrative:</strong> AI aggregates domain PMO data and generates the draft weekly portfolio health commentary — EPMO Director reviews and contextualises before publication</li>
+          <li><strong>Business case quality check:</strong> AI scores incoming business cases against the eight-section standard — flags missing elements, weak benefit hypotheses, and single-scenario financial models before they reach the EPMO Director</li>
+          <li><strong>Benefit realisation forecasting:</strong> AI models predict benefit realisation probability at current trajectory — giving the EPMO advance warning of underperformance before the PIR</li>
+          <li><strong>Cross-programme dependency detection:</strong> AI maps stated dependencies across all active programmes and surfaces conflicts — EPMO Director validates and escalates</li>
+          <li><strong>Portfolio scenario modelling:</strong> "If we stop Programme X and redirect to Programme Y, what happens to the portfolio?" — AI calculates instantly; human decides</li>
+          <li><strong>IC decision pack preparation:</strong> AI compiles portfolio data, benefit actuals, and risk register into draft IC papers — EPMO Coordinator finalises and distributes</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">👤</div>
+        <h3>Human Retains (always)</h3>
+        <ul>
+          <li><strong>Investment recommendations:</strong> AI provides intelligence — EPMO Director makes the stop/continue/pivot recommendation to IC. No AI recommendation goes to IC without human sign-off.</li>
+          <li><strong>Sponsor relationships:</strong> the conversation with a senior sponsor about their programme's underperformance is irreducibly human. AI cannot have it and should not try.</li>
+          <li><strong>Stop decisions:</strong> stopping a funded programme requires human judgment about organisational context, political reality, and consequences that no model can fully assess</li>
+          <li><strong>Board credibility:</strong> the EPMO Director's relationship with the CEO and Board is personal. AI can prepare the brief — it cannot build the trust.</li>
+          <li><strong>Ethical judgment:</strong> AI governance decisions — which AI initiatives to fund, which to stop — require human accountability that regulation demands</li>
+          <li><strong>Contextual interpretation:</strong> AI flags the signal; the EPMO Director understands what it means in this organisation at this moment</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.2)">
+      <div class="callout-head" style="color:#22d3ee">⚠️ The EPMO AI Prerequisite</div>
+      <p style="color:rgba(180,240,255,0.85)">AI-powered portfolio intelligence only works when the data it operates on is clean, consistent, and integrated. The most common EPMO AI failure: investment in AI analytics tooling before the data foundation exists. <strong>The sequence must be:</strong> standardise data fields across all domain PMOs → integrate financial actuals → connect benefit KPI sources → then activate AI analytics. Without this sequence, AI produces fast noise rather than portfolio intelligence. The data work is unglamorous. It is also the work that determines whether AI delivers value or just adds complexity to the reporting layer.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label" style="color:#22d3ee">Component 6 — EPMO Performance & Value Demonstration</div>
+    <div class="s-title">How the EPMO proves its own worth — the quarterly value narrative</div>
+    <p class="s-intro">The EPMO must hold itself to the same standard it applies to the programmes it governs. Every quarter, the EPMO Director presents a value report to the CEO — not a status update, a value demonstration. Three metrics, a trend, and a recommendation.</p>
+
+    <div class="g3">
+      <div class="card" style="border-top:2px solid var(--b1)">
+        <div class="card-icon">🎯</div>
+        <h3>Strategic Alignment Score</h3>
+        <p><strong>This quarter:</strong> X% of active portfolio investment aligned to current strategic themes. <strong>Trend:</strong> up/down from last quarter. <strong>Explanation:</strong> what moved it. <strong>Action:</strong> what the EPMO recommends to improve or maintain it.</p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b5)">
+        <div class="card-icon">💰</div>
+        <h3>Benefits Realisation Rate</h3>
+        <p><strong>This quarter:</strong> X% of benefits committed in this year's business cases are on track or delivered. <strong>At risk:</strong> which programmes, what value, what the EPMO recommends. <strong>Trend:</strong> improving or declining.</p>
+      </div>
+      <div class="card" style="border-top:2px solid var(--b8)">
+        <div class="card-icon">📊</div>
+        <h3>Portfolio Health Index</h3>
+        <p><strong>This quarter:</strong> X% of active portfolio on track (Green). Y% at risk (Amber). Z% in distress (Red). <strong>The five programmes needing CEO attention:</strong> named, with a decision or action requested from each.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.2)">
+      <div class="callout-head" style="color:#22d3ee">🏆 The EPMO Operating Model Success Test</div>
+      <p style="color:rgba(180,240,255,0.85)">The EPMO operating model is working when: the Investment Committee makes decisions in 90 minutes that used to take weeks of bilateral negotiation. Business cases arrive at Gate 1 already meeting the standard because sponsors know it will be returned if they don't. The CEO asks the EPMO Director for a recommendation before making a strategic investment decision — not after. Domain PMOs view the EPMO as a resource, not a compliance burden. And the quarterly value report shows the EPMO's own three KPIs improving. <strong>If any of these are absent, the operating model has a specific gap — and this blueprint identifies where to look.</strong></p>
+    </div>
+
+    <div class="checklist">
+      <div class="cl-item"><input type="checkbox" id="om1"><label for="om1"><strong>Operating model documented and agreed at CEO level</strong>The EPMO mandate, authority model, scope boundary, and reporting line documented in a one-page operating charter — signed by the CEO and published to all domain PMO leads and BU leaders.</label></div>
+      <div class="cl-item"><input type="checkbox" id="om2"><label for="om2"><strong>Domain PMO interface agreements in place</strong>Each domain PMO lead has a documented interface agreement with the EPMO: what they report, at what cadence, in what format, and the escalation path for conflicts. Agreed, not assumed.</label></div>
+      <div class="cl-item"><input type="checkbox" id="om3"><label for="om3"><strong>Investment Committee terms of reference published</strong>Membership, mandate, decision thresholds, meeting cadence, quorum requirements, and decision log publication standard. Published to all IC members and domain PMO leads before the first meeting.</label></div>
+      <div class="cl-item"><input type="checkbox" id="om4"><label for="om4"><strong>EPMO data integration roadmap in place</strong>Priority integration sequence: domain PMO tools → financial actuals → HR capacity → benefit KPIs. Assigned to EPMO Portfolio Analyst with a delivery timeline. AI analytics activated only after integration milestones are met.</label></div>
+      <div class="cl-item"><input type="checkbox" id="om5"><label for="om5"><strong>First quarterly value report delivered to CEO</strong>The EPMO's own three KPIs — Strategic Alignment Score, Benefits Realisation Rate, Portfolio Health Index — presented to CEO within the first quarter of operating model activation. The EPMO is accountable from day one.</label></div>
+      <div class="cl-item"><input type="checkbox" id="om6"><label for="om6"><strong>Operating model reviewed quarterly</strong>The EPMO operating model is a living document. What worked, what didn't, what the organisation needs now that it didn't need last quarter. Reviewed at the EPMO Director's initiative — not when someone complains.</label></div>
+    </div>
+  </div>
+
+</div></div>
